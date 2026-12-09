@@ -24,7 +24,12 @@ const description =
   "Free e-commerce profit calculator. Enter selling price, product cost, shipping, platform fees and ad spend to instantly see net profit, margin and break-even price per unit.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
+  ),
   title,
   description,
   keywords: ["profit calculator", "e-commerce", "profit margin", "break-even price", "Shopify", "Etsy", "Amazon FBA"],

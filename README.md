@@ -1,5 +1,9 @@
 # E-commerce Profit Calculator
 
+**Live demo:** https://seller-profit-margin-calculator.vercel.app/
+
+[![Profit Calculator preview](https://seller-profit-margin-calculator.vercel.app/opengraph-image)](https://seller-profit-margin-calculator.vercel.app/)
+
 A fast, single-page profit calculator for online sellers. Built with Next.js (App Router), TypeScript and Tailwind CSS. Everything runs client-side: no backend and no runtime dependencies beyond Next/React.
 
 ## Features
@@ -42,7 +46,7 @@ npm test         # unit tests for the calculation logic (node:test)
 npm run build && npm start   # production build
 ```
 
-Optional: set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) so OG image URLs are absolute in production.
+On Vercel, OG image URLs automatically use the production domain. Elsewhere, set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`).
 
 ## Project structure
 
