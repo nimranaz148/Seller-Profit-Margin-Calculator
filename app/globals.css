@@ -1,42 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #18181b;
-  --surface: #ffffff;
-  --subtle: #f4f4f5;
-  --border: #e4e4e7;
-  --muted: #52525b;
-  --accent: #4f46e5;
-  --page: #f4f4f5;
+  color-scheme: dark;
+  --ink: #0a0e17;
+  --foreground: #e8ebf1;
+  --muted: #9aa3b4;
+  --line: rgb(255 255 255 / 0.1);
+  --panel: rgb(255 255 255 / 0.035);
+  --lime: #c8f169;
+  --paper: #fbf8f0;
+  --paper-ink: #1c1a17;
+  --paper-muted: #6b6457;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-ink: var(--ink);
   --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-subtle: var(--subtle);
-  --color-border: var(--border);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-lime: var(--lime);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b;
-    --foreground: #f4f4f5;
-    --surface: #18181b;
-    --subtle: #111113;
-    --border: #27272a;
-    --muted: #a1a1aa;
-    --accent: #818cf8;
-    --page: #09090b;
-  }
+  --font-serif: var(--font-instrument-serif);
 }
 
 body {
-  background: var(--page);
   color: var(--foreground);
+  background:
+    radial-gradient(50rem 30rem at 85% -5%, rgb(200 241 105 / 0.13), transparent 60%),
+    radial-gradient(45rem 35rem at -10% 30%, rgb(99 102 241 / 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at 60% 115%, rgb(20 184 166 / 0.1), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
+}
+
+/* Dot grid that fades out toward the bottom */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Torn / zigzag bottom edge for the receipt */
+.receipt-edge {
+  --tooth: 14px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+}
+
+/* Decorative barcode */
+.barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--paper-ink) 0 2px,
+    transparent 2px 4px,
+    var(--paper-ink) 4px 5px,
+    transparent 5px 8px,
+    var(--paper-ink) 8px 11px,
+    transparent 11px 12px
+  );
+}
+
+@keyframes print-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .print-in {
+    animation: print-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
 }
