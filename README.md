@@ -9,7 +9,7 @@ A fast, single-page profit calculator for online sellers. Built with Next.js (Ap
 - Profit is shown in **green** when positive and **red** when negative
 - Mobile-first layout: stacked on phones, two columns (inputs | results) on desktop
 - `inputMode="decimal"` brings up the numeric keyboard on mobile; currency formatting via `Intl.NumberFormat`
-- Light/dark mode based on the user's system preference
+- Distinctive "profit receipt" design: dark ink canvas, results printed on a paper receipt with a profit/loss stamp, margin meter and torn edge (pure CSS, no images or UI libraries)
 - SEO metadata, Open Graph/Twitter tags and a generated OG image
 - Accessible: labelled inputs, `aria-live` results, `aria-invalid` on validation errors
 
